@@ -197,8 +197,8 @@ export default function SlotList() {
     <div>
       {/* Header: Jogue 🎾 com [Ricardo] na [Lemon] */}
       <header className="mb-6">
-        <h1 className="font-display flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl font-bold tracking-tight text-saibro-900">
-          <span>
+        <h1 className="font-display flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center text-2xl font-bold tracking-tight text-saibro-900">
+          <span className="whitespace-nowrap">
             Jogue{" "}
             <span
               className="inline-block translate-y-px"
@@ -230,9 +230,9 @@ export default function SlotList() {
             </svg>
             <span className="font-bold">{OWNER.name}</span>
           </a>
-          <span>na</span>
+          <span className="whitespace-nowrap">na</span>
           {/* Lemon Tennis Club card — saibro with weather */}
-          <span className="inline-flex h-[52px] items-center gap-3 rounded-xl border border-saibro-200 bg-white px-3.5 shadow-sm">
+          <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-saibro-200 bg-white px-3.5 py-2 text-center shadow-sm sm:h-[52px] sm:flex-nowrap">
             <span className="flex items-center gap-1.5">
               <svg
                 viewBox="0 0 24 24"
@@ -248,7 +248,7 @@ export default function SlotList() {
             </span>
             {locationWeather && (
               <>
-                <span className="h-5 w-px bg-saibro-200" />
+                <span className="hidden h-5 w-px bg-saibro-200 sm:block" />
                 <span className="flex items-center gap-1.5 text-sm font-medium text-saibro-600">
                   <WeatherIcon
                     code={locationWeather.code}
@@ -271,7 +271,7 @@ export default function SlotList() {
             )}
             {!locationWeather && loading && (
               <>
-                <span className="h-5 w-px bg-saibro-200" />
+                <span className="hidden h-5 w-px bg-saibro-200 sm:block" />
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-4 w-4 animate-pulse rounded-full bg-saibro-100" />
                   <span className="h-4 w-10 animate-pulse rounded bg-saibro-100" />

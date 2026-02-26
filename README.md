@@ -6,6 +6,11 @@ Public booking page to coordinate tennis matches with two booking steps:
 2. Block the same slot on the owner's **Google Calendar**
 
 The page also shows weather context (Open-Meteo) to help choose better times.
+The interface is responsive and optimized for both desktop and mobile screens.
+
+## Screenshot
+
+![CourtConcierge mobile booking page](./public/screenshot-mobile.png)
 
 ## What It Does
 
