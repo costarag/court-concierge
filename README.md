@@ -10,7 +10,7 @@ The interface is responsive and optimized for both desktop and mobile screens.
 
 ## Screenshot
 
-![CourtConcierge mobile booking page](./public/screenshot-mobile.png)
+<img width="373" height="726" alt="image" src="https://github.com/user-attachments/assets/4b343fbe-955a-4acd-bdda-abe26cbbc1a6" />
 
 ## What It Does
 
