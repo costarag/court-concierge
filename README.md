@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CourtConcierge
 
-## Getting Started
+Public booking page to coordinate tennis matches with two booking steps:
 
-First, run the development server:
+1. Reserve a court on **Letzplay** (via Playwright automation)
+2. Block the same slot on the owner's **Google Calendar**
+
+The page also shows weather context (Open-Meteo) to help choose better times.
+
+## What It Does
+
+- Lists upcoming available tennis slots by merging:
+  - Letzplay court availability
+  - Owner availability windows (Google Appointment Schedule scrape)
+  - Open-Meteo hourly weather forecast
+- Lets visitors request a booking from the UI
+- On booking (`POST /api/book`), the backend:
+  - books the court on Letzplay
+  - creates a Google Calendar event (if credentials exist)
+  - sends confirmation email with `.ics` attachment (if credentials exist)
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS
+- Playwright Core (+ Sparticuz Chromium on serverless)
+
+## Local Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
+cp .env.example .env.local
+# Fill .env.local (see variables below)
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Description |
+|---|---|---|
+| `NEXT_PUBLIC_OWNER_NAME` | No | Owner name shown in UI. |
+| `NEXT_PUBLIC_OWNER_WHATSAPP` | No | WhatsApp number for quick contact CTA. |
+| `OWNER_EMAIL` | No | Recipient for booking emails and calendar attendee fallback. |
+| `NEXT_PUBLIC_VENUE_NAME` | No | Venue full name shown in UI. |
+| `NEXT_PUBLIC_VENUE_SHORT_NAME` | No | Venue short label shown in header chip. |
+| `NEXT_PUBLIC_VENUE_ADDRESS` | No | Venue address label (display only). |
+| `GOOGLE_BOOKING_URL` | No | Public Google Appointment Schedule URL used to scrape owner free windows. |
+| `GOOGLE_SERVICE_ACCOUNT_KEY` | No | Google service account JSON as a single-line JSON string. Required to create calendar events. |
+| `GOOGLE_CALENDAR_ID` | No | Calendar ID for free/busy + event insert. Defaults to `primary`. |
+| `LETZPLAY_EMAIL` | Yes* | Letzplay login email used by booking automation. |
+| `LETZPLAY_PASSWORD` | Yes* | Letzplay login password used by booking automation. |
+| `RESEND_API_KEY` | No | Resend key for confirmation emails. |
 
-## Learn More
+`*` Required for real Letzplay checkout during booking.
 
-To learn more about Next.js, take a look at the following resources:
+## Operational Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- If Letzplay credentials are missing, court booking will fail with a clear API error.
+- If Google credentials are missing, Letzplay booking can still succeed and calendar creation is skipped.
+- If Resend/owner email is missing, booking can still succeed and email is skipped.
+- Letzplay pages can change selectors over time; if bookings start failing, inspect `src/lib/letzplay.ts` selectors first.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Endpoints
 
-## Deploy on Vercel
+- `GET /api/slots`
+  - Returns merged available slots for next 14 days
+  - Payload includes `slots`, `locationWeather`, and `generatedAt`
+- `POST /api/book`
+  - Input: `{ slot, requesterName?, requesterEmail? }`
+  - Executes Letzplay booking -> calendar event -> email flow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy (Vercel)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+vercel deploy
+```
+
+Set all needed environment variables in project settings.

@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Saibro — clay court palette */
+  --saibro-50: #fdf6f0;
+  --saibro-100: #f9e8d8;
+  --saibro-200: #f2d0b0;
+  --saibro-300: #e8b07e;
+  --saibro-400: #dd8e4f;
+  --saibro-500: #d4732e;
+  --saibro-600: #c45a22;
+  --saibro-700: #a3441e;
+  --saibro-800: #84381f;
+  --saibro-900: #6c301c;
+
+  /* Tennis ball green */
+  --tennis-50: #f4fce9;
+  --tennis-100: #e6f7cf;
+  --tennis-200: #cef0a4;
+  --tennis-300: #aee46e;
+  --tennis-400: #90d443;
+  --tennis-500: #70b924;
+  --tennis-600: #559418;
+  --tennis-700: #427117;
+  --tennis-800: #375a18;
+  --tennis-900: #304c19;
+
+  --background: var(--saibro-50);
+  --foreground: var(--saibro-900);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-saibro-50: var(--saibro-50);
+  --color-saibro-100: var(--saibro-100);
+  --color-saibro-200: var(--saibro-200);
+  --color-saibro-300: var(--saibro-300);
+  --color-saibro-400: var(--saibro-400);
+  --color-saibro-500: var(--saibro-500);
+  --color-saibro-600: var(--saibro-600);
+  --color-saibro-700: var(--saibro-700);
+  --color-saibro-800: var(--saibro-800);
+  --color-saibro-900: var(--saibro-900);
+
+  --color-tennis-50: var(--tennis-50);
+  --color-tennis-100: var(--tennis-100);
+  --color-tennis-200: var(--tennis-200);
+  --color-tennis-300: var(--tennis-300);
+  --color-tennis-400: var(--tennis-400);
+  --color-tennis-500: var(--tennis-500);
+  --color-tennis-600: var(--tennis-600);
+  --color-tennis-700: var(--tennis-700);
+  --color-tennis-800: var(--tennis-800);
+  --color-tennis-900: var(--tennis-900);
+
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-outfit);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Subtle clay-court texture on body */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c45a22' fill-opacity='1'%3E%3Ccircle cx='5' cy='5' r='1'/%3E%3Ccircle cx='25' cy='15' r='0.8'/%3E%3Ccircle cx='15' cy='30' r='1.2'/%3E%3Ccircle cx='35' cy='35' r='0.6'/%3E%3C/g%3E%3C/svg%3E");
 }

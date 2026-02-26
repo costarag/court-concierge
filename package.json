@@ -1,5 +1,5 @@
 {
-  "name": "tennis-scaffold",
+  "name": "court-concierge",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@sparticuz/chromium": "^143.0.4",
+    "cheerio": "^1.2.0",
+    "googleapis": "^171.4.0",
     "next": "16.1.6",
+    "playwright-core": "^1.58.2",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "resend": "^6.9.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
